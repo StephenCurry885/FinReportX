@@ -1,0 +1,20 @@
+sft:
+  base_model_id: sshleifer/tiny-gpt2
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  batch_size: 2
+  lr: 5e-5
+  seq_len: 512
+  num_epochs: 1
+  max_steps: 50
+  output_dir: outputs/sft
+
+dpo:
+  base_model_id: sshleifer/tiny-gpt2
+  lora_r: 8
+  batch_size: 2
+  lr: 1e-5
+  num_epochs: 1
+  max_steps: 50
+  output_dir: outputs/dpo

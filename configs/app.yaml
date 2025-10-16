@@ -1,0 +1,47 @@
+server:
+  host: 0.0.0.0
+  port: 8000
+
+corpus:
+  path: data/corpora/sample.jsonl
+
+qdrant:
+  url: ${QDRANT_URL}
+  collection: finreportx
+
+retriever:
+  top_k: 8
+  hybrid_weight: 0.6
+  use_reranker: true
+
+embeddings:
+  engine: hash   # auto|hash (hash 为本地快速演示，auto 将尝试加载 BAAI/bge-m3)
+  model_id: BAAI/bge-m3
+  dim: 1024
+
+reranker:
+  engine: auto   # auto|none
+  model_id: BAAI/bge-reranker-large
+  top_k: 5
+  threshold: 0.1
+
+generation:
+  engine: simple  # simple|hf
+  base_model_id: sshleifer/tiny-gpt2
+  max_new_tokens: 256
+  temperature: 0.2
+
+evaluation:
+  bleu_threshold: 0.35
+  rougeL_threshold: 0.4
+  judge:
+    use_openai: false
+
+security:
+  mask_patterns: true
+  attach_risk_disclaimer: true
+
+logging:
+  level: INFO
+  json: true
+  access_log_path: logs/access.jsonl

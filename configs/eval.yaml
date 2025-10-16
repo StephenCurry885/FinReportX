@@ -1,0 +1,13 @@
+bleu_threshold: 0.35
+rougeL_threshold: 0.4
+judge:
+  weights:
+    fact: 0.35
+    logic: 0.30
+    readability: 0.20
+    coverage: 0.15
+  rubric: |
+    1）事实正确性：是否与检索到的来源一致，是否存在捏造。
+    2）专业/逻辑：财务指标引用准确、逻辑推演合理。
+    3）结构/表达：结构清晰，语言客观、措辞稳健。
+    4）信息覆盖：覆盖提问中行业、公司、时间区间与关键指标。
